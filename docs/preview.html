@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MonitorKit demo output</title>
+<style>
+  :root {
+    --bg: #0a0f1d;
+    --panel: #0f172a;
+    --line: #1e293b;
+    --text: #dbe4f0;
+    --muted: #7f8ea3;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #fb7185;
+    --cyan: #67e8f9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background:
+      radial-gradient(900px 420px at 15% -10%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(700px 380px at 100% 100%, rgba(74,222,128,.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px;
+  }
+  .wrap { width: 1080px; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--cyan); font-size: 13px; letter-spacing: .16em;
+    text-transform: uppercase; margin-bottom: 14px; font-weight: 600;
+  }
+  .eyebrow::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 12px var(--green);
+  }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; font-weight: 650; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  .terminal {
+    background: linear-gradient(180deg, #111b30, #0d1526);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.04);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 14px; background: rgba(255,255,255,.03);
+    border-bottom: 1px solid var(--line);
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+  .file { margin-left: 10px; color: var(--muted); font-size: 12.5px; font-family: ui-monospace, Consolas, monospace; }
+  pre {
+    margin: 0; padding: 20px 22px 22px;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 13.2px; line-height: 1.62; white-space: pre-wrap; color: #c9d5e5;
+  }
+  .dim { color: #64748b; }
+  .ok { color: var(--green); }
+  .alert { color: var(--amber); }
+  .reason { color: #e2e8f0; }
+  .pass { color: var(--green); font-weight: 700; }
+  .path { color: var(--cyan); }
+  .foot {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    margin-top: 14px; color: var(--muted); font-size: 12.5px;
+  }
+  .pill {
+    border: 1px solid var(--line); background: rgba(255,255,255,.02);
+    border-radius: 999px; padding: 5px 11px;
+  }
+  .pill b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">MonitorKit · portfolio demo</div>
+    <h1>配置驱动监控：基线 → 变化 → 告警</h1>
+    <p class="sub">离线本地服务器，两轮扫描，3 条规则同时命中；不依赖任何第三方站点。</p>
+
+    <div class="terminal">
+      <div class="bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="file">python demo/run_demo.py</span>
+      </div>
+<pre><span class="dim">==================================================================</span>
+MonitorKit offline demo
+local server : <span class="path">http://127.0.0.1:14213</span>
+config       : demo/demo-config.json
+<span class="dim">==================================================================</span>
+
+<span class="dim">--- pass 1: build baseline ---</span>
+<span class="dim">2026-12-07 14:36:11</span> <span class="ok">ok</span>    demo_price     value=100.0  baseline 100.0
+<span class="dim">2026-12-07 14:36:11</span> <span class="ok">ok</span>    demo_catalog   value=['SKU-100', 'SKU-101']  baseline 2 items
+<span class="dim">2026-12-07 14:36:11</span> <span class="ok">ok</span>    demo_page      value=in stock  keyword 'in stock' present
+alerts: 0 (expected 0)
+
+<span class="dim">--- pass 2: values changed ---</span>
+<span class="dim">2026-12-07 14:36:11</span> <span class="alert">ALERT</span> demo_price     value=104.0  <span class="reason">100.0 -&gt; 104.0 (+4.00%) threshold 1.0%</span>
+<span class="dim">2026-12-07 14:36:11</span> <span class="alert">ALERT</span> demo_catalog   value=['SKU-100', 'SKU-101', 'SKU-102']  <span class="reason">new 1 item(s): SKU-102</span>
+<span class="dim">2026-12-07 14:36:11</span> <span class="alert">ALERT</span> demo_page      value=sold out  <span class="reason">keyword 'in stock' absent</span>
+alerts: 3 (expected 3)
+
+<span class="dim">--- stored alerts (3) ---</span>
+  demo_price     100.0 -&gt; 104.0 (+4.00%) threshold 1.0%
+  demo_catalog   new 1 item(s): SKU-102
+  demo_page      keyword 'in stock' absent
+
+<span class="pass">PASS</span></pre>
+    </div>
+
+    <div class="foot">
+      <span class="pill"><b>20</b> unit tests</span>
+      <span class="pill"><b>0</b> third-party requests</span>
+      <span class="pill">JSON config · SQLite state · email/webhook</span>
+      <span class="pill">Python 3.11</span>
+    </div>
+  </div>
+</body>
+</html>

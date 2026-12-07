@@ -1,0 +1,22 @@
+# runtime
+state.db
+state.db-*
+logs/
+demo/.state*
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# secrets / local overrides
+.env
+.env.*
+config.local.json
+
+# os
+.DS_Store
+Thumbs.db

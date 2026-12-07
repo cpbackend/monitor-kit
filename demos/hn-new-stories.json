@@ -1,0 +1,24 @@
+{
+  "settings": {
+    "user_agent": "MonitorKit/1.0 (+https://github.com/cpbackend/monitor-kit)",
+    "min_host_interval_sec": 1.0,
+    "respect_robots": true,
+    "timeout_sec": 20,
+    "retries": 2,
+    "proxy": null
+  },
+  "channels": {
+    "console": true,
+    "file": true
+  },
+  "monitors": [
+    {
+      "name": "hn_front_page",
+      "title": "Hacker News front page",
+      "type": "http_json",
+      "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20",
+      "extract": { "path": "hits", "pluck": "title" },
+      "rule": { "kind": "new_items", "alert_on_first_run": false }
+    }
+  ]
+}

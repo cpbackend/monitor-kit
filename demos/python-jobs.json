@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "user_agent": "MonitorKit/1.0 (+https://github.com/cpbackend/monitor-kit)",
+    "min_host_interval_sec": 2.0,
+    "respect_robots": true,
+    "timeout_sec": 20,
+    "retries": 2,
+    "proxy": null
+  },
+  "channels": {
+    "console": true,
+    "file": true
+  },
+  "monitors": [
+    {
+      "name": "python_jobs",
+      "title": "Python.org job board",
+      "type": "http_html",
+      "url": "https://www.python.org/jobs/",
+      "extract": {
+        "selector": ".listing-company-name a",
+        "many": true
+      },
+      "rule": { "kind": "new_items", "alert_on_first_run": false }
+    }
+  ]
+}

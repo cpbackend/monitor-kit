@@ -1,0 +1,31 @@
+{
+  "settings": {
+    "user_agent": "MonitorKit/1.0 (+https://github.com/cpbackend/monitor-kit)",
+    "min_host_interval_sec": 1.0,
+    "respect_robots": true,
+    "timeout_sec": 15,
+    "retries": 2,
+    "proxy": null
+  },
+  "channels": {
+    "console": true,
+    "file": true
+  },
+  "monitors": [
+    {
+      "name": "btc_price",
+      "title": "BTC/USDT spot price",
+      "type": "http_json",
+      "url": "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",
+      "extract": { "path": "price" },
+      "value_type": "number",
+      "unit": "USDT",
+      "rule": {
+        "kind": "pct_change",
+        "threshold": 0.5,
+        "direction": "any",
+        "alert_on_first_run": true
+      }
+    }
+  ]
+}

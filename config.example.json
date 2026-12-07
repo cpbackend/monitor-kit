@@ -1,0 +1,72 @@
+{
+  "_comment": "Template. Copy fields into config.json. Secrets NEVER go here - use env vars.",
+
+  "settings": {
+    "user_agent": "MonitorKit/1.0 (+https://github.com/cpbackend/monitor-kit)",
+    "min_host_interval_sec": 1.0,
+    "respect_robots": true,
+    "timeout_sec": 15,
+    "retries": 2,
+    "proxy": null
+  },
+
+  "channels": {
+    "console": true,
+    "file": true,
+    "email": {
+      "enabled": false,
+      "smtp_host": "smtp.example.com",
+      "smtp_port": 465,
+      "use_ssl": true,
+      "username": "you@example.com",
+      "password_env": "MONITOR_SMTP_PASS",
+      "from": "you@example.com",
+      "to": ["you@example.com"]
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "",
+      "headers": {}
+    }
+  },
+
+  "monitors": [
+    {
+      "name": "json_api_scalar",
+      "enabled": true,
+      "type": "http_json",
+      "title": "任意 JSON 接口单值",
+      "url": "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",
+      "extract": { "path": "price" },
+      "value_type": "number",
+      "rule": { "kind": "pct_change", "threshold": 1.0, "direction": "any", "alert_on_first_run": false }
+    },
+    {
+      "name": "html_css_text",
+      "enabled": false,
+      "type": "http_html",
+      "title": "网页 CSS 文本",
+      "url": "https://example.com",
+      "extract": { "selector": "h1" },
+      "rule": { "kind": "contains", "keyword": "Example", "occurrence": "appear" }
+    },
+    {
+      "name": "html_css_list",
+      "enabled": false,
+      "type": "http_html",
+      "title": "网页列表新增项",
+      "url": "https://example.com/list",
+      "extract": { "selector": "ul.items li a", "attr": "href", "many": true },
+      "rule": { "kind": "new_items", "alert_on_first_run": false }
+    },
+    {
+      "name": "regex_snippet",
+      "enabled": false,
+      "type": "http_regex",
+      "title": "正则抓片段",
+      "url": "https://example.com",
+      "extract": { "regex": "库存[:：]\\s*(\\d+)" },
+      "rule": { "kind": "threshold", "op": "<=", "value": 5 }
+    }
+  ]
+}

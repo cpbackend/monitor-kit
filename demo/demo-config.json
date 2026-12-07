@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "user_agent": "MonitorKit/1.0 (offline demo)",
+    "min_host_interval_sec": 0.0,
+    "respect_robots": true,
+    "timeout_sec": 5,
+    "retries": 0,
+    "proxy": null
+  },
+  "channels": {
+    "console": true,
+    "file": true
+  },
+  "monitors": [
+    {
+      "name": "demo_price",
+      "title": "Demo price (local server)",
+      "type": "http_json",
+      "url": "http://127.0.0.1:8765/price",
+      "extract": { "path": "price" },
+      "value_type": "number",
+      "rule": { "kind": "pct_change", "threshold": 1.0, "direction": "any" }
+    },
+    {
+      "name": "demo_catalog",
+      "title": "Demo catalog new item (local server)",
+      "type": "http_json",
+      "url": "http://127.0.0.1:8765/catalog",
+      "extract": { "path": "ids" },
+      "rule": { "kind": "new_items", "alert_on_first_run": false }
+    },
+    {
+      "name": "demo_page",
+      "title": "Demo stock status (local server)",
+      "type": "http_html",
+      "url": "http://127.0.0.1:8765/page",
+      "extract": { "selector": "#status" },
+      "rule": { "kind": "contains", "keyword": "in stock", "occurrence": "disappear" }
+    }
+  ]
+}
