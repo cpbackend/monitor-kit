@@ -1,5 +1,7 @@
 # MonitorKit
 
+[![tests](https://github.com/cpbackend/monitor-kit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/cpbackend/monitor-kit/actions/workflows/tests.yml)
+
 **配置驱动的网页 / API 监控 → 变化检测 → 多渠道告警。**
 
 给「价格监控、库存提醒、竞品上新、关键词出现、招聘/公告更新」这类重复检查做自动化：
