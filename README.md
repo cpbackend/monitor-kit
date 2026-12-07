@@ -8,6 +8,8 @@
 不用改代码，写一份 JSON 配置就能跑；状态存 SQLite，不会重复轰炸；密钥只从环境变量读取。
 
 > 这是一个可运行的作品集项目。`demo/` 内置离线演示服务器，不联网也能完整跑通。
+>
+> 需要现成的监控 / 自动化小工具？服务范围与价格：<https://cpbackend.github.io/>
 
 ![demo preview](docs/preview.png)
 
